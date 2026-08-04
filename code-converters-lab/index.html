@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Digital Electronics Lab — Code Converters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- WELCOME LOGIN CARD OVERLAY -->
+  <div class="login-overlay" id="loginOverlay">
+    <div class="login-card">
+      <div class="chip-eyebrow">ECE · CODE CONVERTERS LAB</div>
+      <h2>Virtual Lab Portal</h2>
+      <p style="color:var(--text-dim);font-size:12.5px;margin-bottom:20px;">
+        Please log in to access the simulators, assessments, and digital trainer kit.
+      </p>
+
+      <div class="login-mode-select">
+        <button class="login-mode-btn active" data-mode="student">Student Login</button>
+        <button class="login-mode-btn" data-mode="admin" id="loginModeAdminBtn">Instructor Login</button>
+      </div>
+
+      <div class="login-error" id="loginError"></div>
+
+      <div class="login-field">
+        <label for="loginName">Enter Username / ID</label>
+        <input type="text" id="loginName" placeholder="e.g. John Doe">
+      </div>
+
+      <div class="login-field hidden" id="adminPassField">
+        <label for="adminPassword">Security Code</label>
+        <input type="password" id="adminPassword" placeholder="Instructor Pin (admin123)">
+      </div>
+
+      <button class="login-btn" id="loginBtn">Enter Laboratory</button>
+
+      <div class="login-hint">
+        Student records are stored locally in the current browser session.
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN TOP NAVIGATION BAR -->
+  <nav class="tabs">
+    <div class="nav-brand">
+      ECE <span>DIGITAL LAB</span> · USER: <span id="navUserSpan">GUEST</span>
+    </div>
+    <div class="nav-group">
+      <button class="active" id="levelsTabBtn" data-tab="levels">Levels Dashboard</button>
+      <button id="sandboxTabBtn" data-tab="sandbox">Trainer Kit Sandbox</button>
+      <button class="hidden" id="adminTabBtn" data-tab="admin">Instructor Console</button>
+      <button style="color:var(--danger);" data-tab="logout">Exit Lab</button>
+      <button class="theme-toggle" id="themeToggle" title="Toggle Theme">☀</button>
+    </div>
+  </nav>
+
+  <!-- MAIN LAB BENCH LAYOUT -->
+  <main class="layout-container" id="levelsContainer">
+    <!-- Sidebar level selector -->
+    <aside class="sidebar-panel">
+      <h3>Converter Levels</h3>
+      <nav class="level-list" aria-label="Level progression">
+        <div class="level-item active" data-level="1" id="levelItem-1">
+          <div class="level-info">
+            <h4>Level 1</h4>
+            <p>BCD to Excess-3</p>
+          </div>
+          <span class="level-status">🔓</span>
+        </div>
+        <div class="level-item locked" data-level="2" id="levelItem-2">
+          <div class="level-info">
+            <h4>Level 2</h4>
+            <p>Binary to Gray</p>
+          </div>
+          <span class="level-status">🔒</span>
+        </div>
+        <div class="level-item locked" data-level="3" id="levelItem-3">
+          <div class="level-info">
+            <h4>Level 3</h4>
+            <p>Gray to Binary</p>
+          </div>
+          <span class="level-status">🔒</span>
+        </div>
+        <div class="level-item locked" data-level="4" id="levelItem-4">
+          <div class="level-info">
+            <h4>Level 4</h4>
+            <p>Excess-3 to BCD</p>
+          </div>
+          <span class="level-status">🔒</span>
+        </div>
+      </nav>
+      <div style="margin-top:20px; padding:10px; background:var(--bg-alt); border-radius:8px; border:1px dashed var(--panel-border); font-size:11px; color:var(--text-dim);">
+        <strong>Lab Info:</strong> Complete the Viva assessment with 66% or higher to unlock the next level.
+      </div>
+    </aside>
+
+    <!-- Lab Workbench Workspace -->
+    <div class="main-content">
+      <!-- Title Card -->
+      <div class="panel" style="padding:15px 24px; margin-bottom:10px;">
+        <h2 id="sectionHeaderTitle" class="panel-title" style="margin:0; text-transform:uppercase;">
+          LEVEL 01: <span>BCD TO EXCESS-3 CODE CONVERTER</span>
+        </h2>
+      </div>
+
+      <!-- Sub Tabs navigation -->
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" data-subtab="desc">1. Experiment Description</button>
+        <button class="sub-tab-btn" data-subtab="truth">2. Interactive Truth Table</button>
+        <button class="sub-tab-btn" data-subtab="logic">3. Interactive Logic Schematic</button>
+        <button class="sub-tab-btn" data-subtab="kmap">4. Interactive K-Map Solver</button>
+        <button class="sub-tab-btn" data-subtab="assess">5. Lab Assessment</button>
+      </div>
+
+      <!-- Tab View 1: Description -->
+      <div id="descSubTab" class="panel">
+        <h3 class="panel-title">Experiment Objectives &amp; Specifications</h3>
+        <p><strong>Aim:</strong> <span id="descAim">To design and implement a code converter.</span></p>
+        
+        <div class="grid-2">
+          <div>
+            <h4 style="margin-top:0; color:var(--gold-primary); text-transform:uppercase; font-size:13px;">Apparatus Required</h4>
+            <div class="table-wrapper" id="descApparatus">
+              <!-- Apparatus table is loaded dynamically -->
+            </div>
+            <h4 style="color:var(--gold-primary); text-transform:uppercase; font-size:13px;">Theory &amp; Concept</h4>
+            <p id="descTheory" style="font-size:13px; color:var(--text-dim); text-align:justify;">
+              Theory text loaded dynamically.
+            </p>
+          </div>
+          <div>
+            <h4 style="margin-top:0; color:var(--gold-primary); text-transform:uppercase; font-size:13px; text-align:center;">Logical Block Diagram</h4>
+            <div id="descBlockDiagram">
+              <!-- Block Diagram SVG loaded dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab View 2: Truth Table -->
+      <div id="truthSubTab" class="panel hidden">
+        <h3 class="panel-title">Interactive Truth Table</h3>
+        <p style="margin-top:0;font-size:13px;color:var(--text-dim);">
+          The highlighted row shows the current logic state of the schematic. Click any row to automatically set the inputs on the simulator and propagate values.
+        </p>
+        <div class="table-wrapper" id="truthTableGrid">
+          <!-- Truth Table generated dynamically -->
+        </div>
+      </div>
+
+      <!-- Tab View 3: Logic Schematic Diagram -->
+      <div id="logicSubTab" class="panel hidden">
+        <h3 class="panel-title">Interactive Logic Diagram (ANSI Symbols)</h3>
+        <p style="margin-top:0;font-size:13px;color:var(--text-dim);">
+          Toggle the input switches above or click wires inside the schematic to change values. Wires glow red when carrying logical high (5V) and dark when low.
+        </p>
+        <div id="logicSchematicContainer">
+          <!-- Interactive schematic injected dynamically -->
+        </div>
+      </div>
+
+      <!-- Tab View 4: K-Map Solver -->
+      <div id="kmapSubTab" class="panel hidden">
+        <h3 class="panel-title">K-Map Simplification Workspace</h3>
+        <p style="margin-top:0;font-size:13px;color:var(--text-dim);">
+          Select output variables, click grid cells to select groupings, and click "ADD GROUP". Solve the complete minimal equation to reveal details.
+        </p>
+        
+        <div class="grid-2">
+          <!-- Grid matrix area -->
+          <div class="kmap-wrapper">
+            <div id="kmapVarSelector" style="display:flex; gap:8px; margin-bottom:10px;">
+              <!-- Output variable buttons -->
+            </div>
+            
+            <div class="kmap-grid-container" id="kmapGridContainerParent">
+              <div id="kmapGridContainer">
+                <!-- 4x4 matrix generated dynamically -->
+              </div>
+            </div>
+          </div>
+          
+          <!-- Group listing and equation check -->
+          <div>
+            <div class="group-list-panel">
+              <h4 class="group-list-title">Active Groupings</h4>
+              <div id="kmapGroupTags">
+                <!-- Group tags list -->
+              </div>
+            </div>
+            
+            <div class="kmap-btn-row" style="margin-top:15px;">
+              <button class="kmap-btn" onclick="addKmapGroup()">Add Group</button>
+              <button class="kmap-btn" onclick="clearKmapGroups()">Clear All</button>
+              <button class="kmap-btn primary" onclick="verifyKmapSolution()">Verify K-Map</button>
+            </div>
+            
+            <div class="kmap-feedback" id="kmapFeedbackMsg"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab View 5: Assessment -->
+      <div id="assessSubTab" class="hidden">
+        <!-- Assessment questions and quizzes are loaded here -->
+      </div>
+    </div>
+  </main>
+
+  <!-- SANDBOX VIEW CONTAINER -->
+  <main class="layout-container hidden" id="sandboxContainer" style="grid-template-columns: 1fr;">
+    <div class="panel" style="padding:15px 24px; margin-bottom:10px;">
+      <h2 class="panel-title" style="margin:0;">
+        VIRTUAL DIGITAL TRAINER KIT WORKSPACE
+      </h2>
+    </div>
+
+    <div class="sandbox-grid">
+      <!-- Parts selection column -->
+      <div class="sandbox-parts-panel">
+        <h4 class="parts-title">IC Components Bin</h4>
+        <p style="font-size:10.5px;color:var(--text-dim);margin:0;">
+          Drag and drop logic chips onto the breadboard sockets to build your circuit.
+        </p>
+        
+        <div class="parts-bin">
+          <div class="part-item" draggable="true" data-ic-type="7404">
+            <div class="part-item-chip"></div>
+            <div>
+              <span class="part-name">IC 7404</span>
+              <span class="part-desc">Hex Inverter / NOT Gates</span>
+            </div>
+          </div>
+          <div class="part-item" draggable="true" data-ic-type="7408">
+            <div class="part-item-chip"></div>
+            <div>
+              <span class="part-name">IC 7408</span>
+              <span class="part-desc">Quad 2-Input AND Gates</span>
+            </div>
+          </div>
+          <div class="part-item" draggable="true" data-ic-type="7432">
+            <div class="part-item-chip"></div>
+            <div>
+              <span class="part-name">IC 7432</span>
+              <span class="part-desc">Quad 2-Input OR Gates</span>
+            </div>
+          </div>
+          <div class="part-item" draggable="true" data-ic-type="7486">
+            <div class="part-item-chip"></div>
+            <div>
+              <span class="part-name">IC 7486</span>
+              <span class="part-desc">Quad 2-Input XOR Gates</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:auto; padding:10px; background:var(--panel); border:1px solid var(--panel-border); border-radius:6px; font-size:11px;">
+          <strong>Wiring Rules:</strong> Click a pin/hole to start drawing a wire, then click another pin to connect. Click placed wires to delete them. Each chip requires VCC (Pin 14) and GND (Pin 7) connections to operate!
+        </div>
+      </div>
+
+      <!-- Main workspace canvas -->
+      <div class="sandbox-workspace">
+        <div style="display:flex; justify-content:space-between; align-items:center; width:800px; margin:0 auto;">
+          <div class="sandbox-controls">
+            <button class="kmap-btn" onclick="clearSandboxWires()">Clear Wires</button>
+            <div class="sandbox-wire-colors">
+              <span>Color:</span>
+              <div class="color-dot active" data-color="red" style="background:#ff3344;" onclick="setSandboxWireColor('red')"></div>
+              <div class="color-dot" data-color="black" style="background:#111;" onclick="setSandboxWireColor('black')"></div>
+              <div class="color-dot" data-color="gold" style="background:#ffd700;" onclick="setSandboxWireColor('gold')"></div>
+              <div class="color-dot" data-color="blue" style="background:#0088ff;" onclick="setSandboxWireColor('blue')"></div>
+            </div>
+          </div>
+          <div style="font-family:monospace; font-size:12px; color:var(--gold-primary);">
+            VIRTUAL BREADBOARD v2.0
+          </div>
+        </div>
+
+        <!-- Real SVG representation of the Trainer Board -->
+        <div class="trainer-board-shell" id="trainerBoardShell">
+          <div class="trainer-title">ECE LABS · DIGITAL LOGIC TRAINER KIT</div>
+          
+          <!-- Placed IC Socket Slot Containers (snaps ICs dropped from bin) -->
+          <div class="ic-sockets-container">
+            <div class="ic-socket-slot" data-slot="0" style="left: 194px; top: 187px;">DIP SOCKET 1</div>
+            <div class="ic-socket-slot" data-slot="1" style="left: 347px; top: 187px;">DIP SOCKET 2</div>
+            <div class="ic-socket-slot" data-slot="2" style="left: 500px; top: 187px;">DIP SOCKET 3</div>
+          </div>
+
+          <!-- Dynamic SVG layer for breadboard pin circles and wire paths -->
+          <svg class="trainer-wires-svg" id="trainerWiresSvg">
+            <!-- Temp path while drawing -->
+            <path id="tempWirePath" d="" class="trainer-temp-wire" />
+          </svg>
+
+          <!-- Input Switch controllers -->
+          <div class="trainer-switches">
+            <div class="switch-wrapper">
+              <span style="color:#fff; font-size:9px;">SW3 (MSB)</span>
+              <button id="sandboxSw-3" class="switch-btn" onclick="toggleSandboxSwitch(3)"></button>
+              <div class="trainer-switch-pin" id="sw-pin-3" onclick="clickSandboxPin('sw-pin-3', event)" data-cx="84" data-cy="450"></div>
+            </div>
+            <div class="switch-wrapper">
+              <span style="color:#fff; font-size:9px;">SW2</span>
+              <button id="sandboxSw-2" class="switch-btn" onclick="toggleSandboxSwitch(2)"></button>
+              <div class="trainer-switch-pin" id="sw-pin-2" onclick="clickSandboxPin('sw-pin-2', event)" data-cx="140" data-cy="450"></div>
+            </div>
+            <div class="switch-wrapper">
+              <span style="color:#fff; font-size:9px;">SW1</span>
+              <button id="sandboxSw-1" class="switch-btn" onclick="toggleSandboxSwitch(1)"></button>
+              <div class="trainer-switch-pin" id="sw-pin-1" onclick="clickSandboxPin('sw-pin-1', event)" data-cx="196" data-cy="450"></div>
+            </div>
+            <div class="switch-wrapper">
+              <span style="color:#fff; font-size:9px;">SW0 (LSB)</span>
+              <button id="sandboxSw-0" class="switch-btn" onclick="toggleSandboxSwitch(0)"></button>
+              <div class="trainer-switch-pin" id="sw-pin-0" onclick="clickSandboxPin('sw-pin-0', event)" data-cx="252" data-cy="450"></div>
+            </div>
+          </div>
+
+          <!-- Output LED Bulbs -->
+          <div class="trainer-leds">
+            <div class="led-wrapper">
+              <span style="color:#fff; font-size:9px;">LED3</span>
+              <span id="sandboxLed-3" class="led-bulb"></span>
+              <div class="trainer-led-pin" id="led-pin-3" onclick="clickSandboxPin('led-pin-3', event)" data-cx="548" data-cy="450"></div>
+            </div>
+            <div class="led-wrapper">
+              <span style="color:#fff; font-size:9px;">LED2</span>
+              <span id="sandboxLed-2" class="led-bulb"></span>
+              <div class="trainer-led-pin" id="led-pin-2" onclick="clickSandboxPin('led-pin-2', event)" data-cx="604" data-cy="450"></div>
+            </div>
+            <div class="led-wrapper">
+              <span style="color:#fff; font-size:9px;">LED1</span>
+              <span id="sandboxLed-1" class="led-bulb"></span>
+              <div class="trainer-led-pin" id="led-pin-1" onclick="clickSandboxPin('led-pin-1', event)" data-cx="660" data-cy="450"></div>
+            </div>
+            <div class="led-wrapper">
+              <span style="color:#fff; font-size:9px;">LED0</span>
+              <span id="sandboxLed-0" class="led-bulb"></span>
+              <div class="trainer-led-pin" id="led-pin-0" onclick="clickSandboxPin('led-pin-0', event)" data-cx="716" data-cy="450"></div>
+            </div>
+          </div>
+
+          <!-- Power supply block -->
+          <div class="trainer-power-bus">
+            <div class="power-node vcc">
+              <span>+5V VCC</span>
+              <div class="power-pin vcc-pin" id="vcc-source" onclick="clickSandboxPin('vcc-source', event)" data-cx="80" data-cy="82"></div>
+            </div>
+            <div class="power-node gnd">
+              <span>GND</span>
+              <div class="power-pin gnd-pin" id="gnd-source" onclick="clickSandboxPin('gnd-source', event)" data-cx="135" data-cy="82"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ADMIN VIEW CONTAINER -->
+  <main class="layout-container hidden" id="adminContainer" style="grid-template-columns: 1fr;">
+    <div class="panel" style="padding:15px 24px; margin-bottom:10px;">
+      <h2 class="panel-title" style="margin:0;">
+        INSTRUCTOR MANAGEMENT CONSOLE
+      </h2>
+    </div>
+
+    <div class="admin-grid">
+      <div class="panel">
+        <h3 class="panel-title">Laboratory Statistics &amp; Logs</h3>
+        
+        <div class="admin-card-row">
+          <div class="admin-stat-card">
+            <div class="admin-stat-val" id="statTotalStudents">0</div>
+            <div class="admin-stat-lbl">Registered Students</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-val" id="statUnlockedLevels">0 / 4</div>
+            <div class="admin-stat-lbl">Average Levels Unlocked</div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:20px; display:flex; gap:10px;">
+          <button class="kmap-btn primary" onclick="adminUnlockAll()">Unlock All Student Levels</button>
+          <button class="kmap-btn" style="border-color:var(--danger);color:var(--danger);" onclick="adminClearDatabase()">Clear Lab Records Database</button>
+        </div>
+
+        <h3 class="panel-title" style="margin-top:20px; border-bottom:1px solid var(--panel-border); padding-bottom:8px;">Registered Student Records</h3>
+        <div class="table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Student Name</th>
+                <th>Level 1 (BCD -> Excess3)</th>
+                <th>Level 2 (Bin -> Gray)</th>
+                <th>Level 3 (Gray -> Bin)</th>
+                <th>Level 4 (Excess3 -> BCD)</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminUserList">
+              <!-- Student rows loaded dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    ECE Virtual Digital Laboratory &bull; <span class="gold">Project: Code Converters Lab Dashboard</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
